@@ -62,6 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}   # the fork
           ref: ${{ github.event.pull_request.head.sha }}   # checks out the PR head (attacker-controlled)
       - name: run marker from PR head (proves PR code executes)
         run: |
